@@ -2,12 +2,13 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-// Página principal
-Route::redirect('/', '/login')->name('inicio');
+// Portada pública de Café BLCK CO.
+Route::get('/', [HomeController::class, 'index'])->name('inicio');
 
-// Rutas para usuarios que no han iniciado sesión
+// Acceso para visitantes que aún no han iniciado sesión.
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 
@@ -16,7 +17,7 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
-// Rutas protegidas
+// Secciones disponibles únicamente para usuarios autenticados.
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/acerca', [DashboardController::class, 'acerca'])->name('acerca');
